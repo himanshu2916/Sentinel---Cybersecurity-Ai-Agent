@@ -3,25 +3,19 @@ services:
     name: sentinel-backend
     runtime: docker
     dockerContext: ./backend
-    plan: starter
+    plan: free
     healthCheckPath: /api/health
     envVars:
       - key: OPENROUTER_API_KEY
         sync: false
       - key: OPENROUTER_MODEL
         value: google/gemma-4-31b-it:free
-      - key: DATABASE_URL
-        value: sqlite:////app/data/sentinel.db
       - key: AUTH_SECRET
         generateValue: true
       - key: ALERT_MIN_RISK
         value: "70"
       - key: ALERT_WEBHOOK_URL
         sync: false
-    disk:
-      name: sentinel-data
-      mountPath: /app/data
-      sizeGB: 1
 
   - type: web
     name: sentinel-frontend

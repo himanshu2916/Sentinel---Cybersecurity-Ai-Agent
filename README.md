@@ -154,29 +154,32 @@ docker compose up --build
 
 Set `OPENROUTER_API_KEY` in the environment or a `.env` file at the repo root.
 
-### Deploy to Render
+### Deploy to Render (free tier)
 
-`render.yaml` defines both services (backend + frontend) as Docker deploys.
+`render.yaml` defines both services (backend + frontend) as free Docker
+deploys.
 
 1. In the [Render dashboard](https://dashboard.render.com), choose **New →
    Blueprint** and connect this repository. Render creates both services.
 2. When prompted, set `OPENROUTER_API_KEY` on the backend (get a free key at
    openrouter.ai). `AUTH_SECRET` is generated automatically.
-3. After the backend finishes deploying, open it → **Connect → Internal** and
-   copy the internal `host:port`. Set the frontend's `BACKEND_URL` env var to
-   `http://<that-host>:<port>` (private networking — free and fast). The
-   public `https://<backend>.onrender.com` URL also works as a fallback.
+3. After the backend finishes deploying, copy its public URL
+   (`https://sentinel-backend.onrender.com` or whatever Render assigned) and
+   set the frontend's `BACKEND_URL` env var to that URL. Free services can't
+   use private networking to receive traffic, so the public URL is required.
 4. Open the frontend's `onrender.com` URL — the dashboard is live.
 
-Notes:
+Free-tier caveats:
 
-- The backend uses the **Starter** plan because Render persistent disks
-  (SQLite + ChromaDB data) require a paid instance. The disk keeps data
-  across deploys; without it everything resets on each deploy.
-- The frontend can stay on the **free** plan, but it spins down after ~15 min
-  of inactivity (first visit after idle takes ~30–60s to wake).
-- Frontend and backend must be in the **same Render region** for private
-  networking.
+- **Data is ephemeral** — Render free services have no persistent disk, so
+  SQLite + ChromaDB reset whenever the backend restarts (every ~15 min idle
+  spin-down or redeploy). Use the dashboard's **Replay** / **Ingest** buttons
+  to regenerate demo incidents.
+- **Cold starts** — after ~15 min idle both services sleep; the first visit
+  takes ~30–60s while they wake.
+- For persistent data, upgrade the backend to a paid plan (disks require
+  Starter+) or point `DATABASE_URL` at a free hosted Postgres (e.g. Neon).
+  ChromaDB would still be ephemeral.
 
 ### Tests
 
