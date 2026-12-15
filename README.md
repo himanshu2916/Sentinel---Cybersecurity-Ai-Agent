@@ -154,6 +154,30 @@ docker compose up --build
 
 Set `OPENROUTER_API_KEY` in the environment or a `.env` file at the repo root.
 
+### Deploy to Render
+
+`render.yaml` defines both services (backend + frontend) as Docker deploys.
+
+1. In the [Render dashboard](https://dashboard.render.com), choose **New →
+   Blueprint** and connect this repository. Render creates both services.
+2. When prompted, set `OPENROUTER_API_KEY` on the backend (get a free key at
+   openrouter.ai). `AUTH_SECRET` is generated automatically.
+3. After the backend finishes deploying, open it → **Connect → Internal** and
+   copy the internal `host:port`. Set the frontend's `BACKEND_URL` env var to
+   `http://<that-host>:<port>` (private networking — free and fast). The
+   public `https://<backend>.onrender.com` URL also works as a fallback.
+4. Open the frontend's `onrender.com` URL — the dashboard is live.
+
+Notes:
+
+- The backend uses the **Starter** plan because Render persistent disks
+  (SQLite + ChromaDB data) require a paid instance. The disk keeps data
+  across deploys; without it everything resets on each deploy.
+- The frontend can stay on the **free** plan, but it spins down after ~15 min
+  of inactivity (first visit after idle takes ~30–60s to wake).
+- Frontend and backend must be in the **same Render region** for private
+  networking.
+
 ### Tests
 
 ```bash
