@@ -154,20 +154,27 @@ docker compose up --build
 
 Set `OPENROUTER_API_KEY` in the environment or a `.env` file at the repo root.
 
-### Deploy to Render (free tier)
+### Deploy to Render (free tier, manual web services)
 
-`render.yaml` defines both services (backend + frontend) as free Docker
-deploys.
+Deploy as two **Web Services** (New → Web Service) from this repo:
 
-1. In the [Render dashboard](https://dashboard.render.com), choose **New →
-   Blueprint** and connect this repository. Render creates both services.
-2. When prompted, set `OPENROUTER_API_KEY` on the backend (get a free key at
-   openrouter.ai). `AUTH_SECRET` is generated automatically.
-3. After the backend finishes deploying, copy its public URL
-   (`https://sentinel-backend.onrender.com` or whatever Render assigned) and
-   set the frontend's `BACKEND_URL` env var to that URL. Free services can't
-   use private networking to receive traffic, so the public URL is required.
-4. Open the frontend's `onrender.com` URL — the dashboard is live.
+**1. Backend — `sentinel-backend`**
+
+- Root Directory: `backend` · Runtime: **Docker** · Instance: **Free**
+- Health Check Path: `/api/health`
+- Env vars:
+  - `OPENROUTER_API_KEY` — your key from openrouter.ai (required)
+  - `OPENROUTER_MODEL` — `google/gemma-4-31b-it:free`
+  - `AUTH_SECRET` — any random string
+
+**2. Frontend — `sentinel-frontend`**
+
+- Root Directory: `frontend` · Runtime: **Docker** · Instance: **Free**
+- Env var `BACKEND_URL` — defaults to `https://sentinel-backend.onrender.com`
+  in the image, so if you name the backend `sentinel-backend` you can skip
+  this. Otherwise set it to the backend's public URL and redeploy.
+
+Then open the frontend's `onrender.com` URL — the dashboard is live.
 
 Free-tier caveats:
 
