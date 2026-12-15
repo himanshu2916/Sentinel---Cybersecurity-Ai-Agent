@@ -57,7 +57,41 @@ flowchart TD
     RISK -.->|critical| ALERT
     Orchestration --> UI
 ```
+<div align="center">
 
+# 🛡️ SENTINEL
+### Autonomous AI-Powered Cybersecurity Incident Response Agent
+
+**Detect. Analyze. Correlate. Respond.**
+
+An intelligent cybersecurity system designed to detect suspicious activities, investigate threats, correlate security events, and recommend incident response actions with human-in-the-loop approval.
+
+<br/>
+
+<a href="https://sentinel-cybersecurity-ai-agent.onrender.com">
+  <img src="https://img.shields.io/badge/🚀_EXPLORE_LIVE_DEMO-00C853?style=for-the-badge&logo=render&logoColor=white" alt="Live Demo"/>
+</a>
+
+<br/><br/>
+
+<img src="https://img.shields.io/badge/Python-3776AB?style=flat-square&logo=python&logoColor=white"/>
+<img src="https://img.shields.io/badge/LangGraph-1C3C3C?style=flat-square"/>
+<img src="https://img.shields.io/badge/FastAPI-009688?style=flat-square&logo=fastapi&logoColor=white"/>
+<img src="https://img.shields.io/badge/React-61DAFB?style=flat-square&logo=react&logoColor=black"/>
+<img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=flat-square&logo=postgresql&logoColor=white"/>
+
+</div>
+
+---
+
+### 🌐 Live Deployment
+
+| Resource | Link |
+|---|---|
+| 🚀 Live Application | [Launch SENTINEL](https://sentinel-cybersecurity-ai-agent.onrender.com) |
+| 💻 Source Code | [GitHub Repository](YOUR_GITHUB_REPOSITORY_URL) |
+
+> **Note:** The application is hosted on Render. The initial load may take a little longer if the service has been inactive.
 ### Investigation sequence
 
 ```mermaid
